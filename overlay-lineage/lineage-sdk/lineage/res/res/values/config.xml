@@ -62,7 +62,12 @@
             64 - Volume rocker 
          For example, a device with Home, Back and Menu keys would set this
          config to 7. -->
-    <integer name="config_deviceHardwareWakeKeys">65</integer>
+    <!-- Disable Home key screen-off wake: PD1619's FPC1245 sensor keeps reporting
+         light-touch key 253 (uinput-fpc HOME VIRTUAL) while screen is off because
+         the AOSP fingerprint 2.1 HAL has no hook for Vivo's CMD_SET_KEY_MODE.
+         Screen-off fingerprint unlock still wakes via WAKE_REASON_BIOMETRIC.
+         Keep volume rocker wake bit (64) per LineageOS default. -->
+    <integer name="config_deviceHardwareWakeKeys">64</integer>
 
     <!-- Default value for proximity check on screen wake
      NOTE ! - Enable for devices that have a fast response proximity sensor (ideally < 300ms)-->
