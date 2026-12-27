@@ -39,7 +39,6 @@ static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct light_state_t g_notification;
 static struct light_state_t g_battery;
 static struct light_state_t g_attention;
-static int g_last_backlight = -1;
 
 #define ANDROID_MAX_BACKLIGHT 255
 #define LM3697_MAX_BACKLIGHT 2047
@@ -146,16 +145,9 @@ set_light_backlight(struct light_device_t* dev,
     if(!dev) {
         return -1;
     }
+    /* Panel blanking can change the bank without a Lights HAL call. */
     pthread_mutex_lock(&g_lock);
-    if (brightness == g_last_backlight) {
-        pthread_mutex_unlock(&g_lock);
-        return 0;
-    }
-
     err = write_int(LCD_LM3697_FILE, hardware_brightness);
-    if (!err) {
-        g_last_backlight = brightness;
-    }
     pthread_mutex_unlock(&g_lock);
     return err;
 }
