@@ -49,8 +49,6 @@ on init
     chmod 0660 /sys/fs/cgroup/memory/bg/tasks
 
     # Turn off backlight on blank
-    write /sys/class/leds/lcd-backlight/trigger "backlight"
-    write /sys/class/leds/lm3697-backlight/trigger "backlight"
     write /sys/class/leds/wled/trigger "backlight"
 
 on post-fs
