@@ -10,6 +10,8 @@ persist.vendor.audio.fluence.voicecall=true
 persist.vendor.audio.fluence.voicerec=false
 ro.config.hifi_always_on=no
 ro.config.hifi_config_state=2
+# Stock vivo 8.1 audio HAL maps android call volume with 6 voice Rx steps
+ro.config.vc_call_vol_steps=6
 ro.vendor.audio.sdk.fluencetype=none
 ro.vendor.audio.sdk.ssr=false
 vendor.audio.dolby.ds2.enabled=true
